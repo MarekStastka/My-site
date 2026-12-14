@@ -16,7 +16,6 @@
     --accent-hover: #8179ff;
 
     --max-width: 1200px;
-
     --header-height: 80px;
 }
 
@@ -48,7 +47,6 @@ body {
         sans-serif;
 
     line-height: 1.6;
-
     overflow-x: hidden;
 }
 
@@ -130,7 +128,6 @@ img {
 .logo:hover {
     color: var(--accent);
     border-color: var(--accent);
-
     transform: translateY(-2px);
 }
 
@@ -142,7 +139,6 @@ img {
 .navbar {
     display: flex;
     align-items: center;
-
     gap: 48px;
 }
 
@@ -193,13 +189,11 @@ img {
     height: 42px;
 
     background: transparent;
-
     border: 1px solid var(--border);
 
     cursor: pointer;
 
     position: relative;
-
     z-index: 1100;
 }
 
@@ -228,13 +222,11 @@ img {
 
 .menu-toggle.active span:first-child {
     top: 20px;
-
     transform: rotate(45deg);
 }
 
 .menu-toggle.active span:last-child {
     top: 20px;
-
     transform: rotate(-45deg);
 }
 
@@ -249,12 +241,18 @@ img {
         var(--max-width)
     );
 
-    min-height: 100vh;
-
     margin: 0 auto;
 
-    padding-top: 20px;
-    padding-bottom: 100px;
+    /*
+       Žádné 100vh.
+
+       Výška sekce se řídí obsahem.
+       Padding se zároveň lehce přizpůsobuje
+       výšce monitoru.
+    */
+
+    padding-top: clamp(90px, 11vh, 150px);
+    padding-bottom: clamp(100px, 12vh, 160px);
 }
 
 
@@ -268,17 +266,26 @@ img {
         var(--max-width)
     );
 
-    min-height: 100vh;
-
     margin: 0 auto;
 
-    padding-top: var(--header-height);
+    padding-top: clamp(150px, 20vh, 230px);
+    padding-bottom: clamp(130px, 17vh, 210px);
 
-    display: flex;
-    flex-direction: column;
+    display: grid;
 
-    justify-content: center;
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(350px, 0.85fr);
+
+    align-items: center;
+
+    gap: 60px;
 }
+
+
+/* ==================================================
+   HERO CONTENT
+================================================== */
 
 .hero-content {
     max-width: 760px;
@@ -327,7 +334,6 @@ img {
 
 .hero-link {
     display: inline-flex;
-
     align-items: center;
 
     gap: 16px;
@@ -356,7 +362,6 @@ img {
 
 .hero-link:hover {
     color: var(--accent);
-
     border-color: var(--accent);
 }
 
@@ -370,7 +375,37 @@ img {
 ================================================== */
 
 .hero-image {
-    display: none;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.hero-image img {
+    width: min(
+        100%,
+        430px
+    );
+
+    height: auto;
+
+    object-fit: cover;
+
+    /*
+       Lehce zaoblený obrázek.
+       Pokud chceš úplně ostré rohy,
+       změň na 0.
+    */
+
+    border-radius: 4px;
+
+    filter: saturate(0.9);
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
 }
 
 
@@ -381,7 +416,9 @@ img {
 .section-header {
     display: grid;
 
-    grid-template-columns: 80px 1fr;
+    grid-template-columns:
+        80px
+        1fr;
 
     align-items: start;
 
@@ -419,10 +456,6 @@ img {
 /* ==================================================
    ABOUT
 ================================================== */
-
-.about-section {
-    min-height: 100vh;
-}
 
 .about-content {
     display: grid;
@@ -469,12 +502,6 @@ img {
    SKILLS
 ================================================== */
 
-.skills-section {
-    min-height: 100vh;
-
-    padding-bottom: 100px;
-}
-
 .skills-content {
     width: 100%;
 }
@@ -518,9 +545,7 @@ img {
     padding: 28px;
 
     display: flex;
-
     flex-direction: column;
-
     justify-content: flex-end;
 
     overflow: hidden;
@@ -602,13 +627,11 @@ img {
 
 .skill-card:hover::before {
     color: var(--accent);
-
     transform: translateX(4px);
 }
 
 .skill-card:hover::after {
     width: 55px;
-
     background: var(--accent-hover);
 }
 
@@ -654,12 +677,6 @@ img {
    PROJECTS
 ================================================== */
 
-.projects-section {
-    min-height: 100vh;
-
-    padding-bottom: 100px;
-}
-
 .projects-content {
     width: 100%;
 }
@@ -687,7 +704,6 @@ img {
     padding: 28px;
 
     display: flex;
-
     flex-direction: column;
 
     border: 1px solid var(--border);
@@ -716,7 +732,6 @@ img {
 
 .project-top {
     display: flex;
-
     justify-content: space-between;
 
     color: var(--text-muted);
@@ -749,7 +764,6 @@ img {
 
 .project-bottom {
     display: flex;
-
     flex-wrap: wrap;
 
     gap: 8px;
@@ -773,12 +787,6 @@ img {
 /* ==================================================
    CONTACT
 ================================================== */
-
-.contact-section {
-    min-height: 100vh;
-
-    padding-bottom: 100px;
-}
 
 .contact-content {
     display: grid;
@@ -881,7 +889,10 @@ img {
 .contact-link:hover .contact-arrow {
     color: var(--accent);
 
-    transform: translate(3px, -3px);
+    transform: translate(
+        3px,
+        -3px
+    );
 }
 
 
@@ -906,7 +917,6 @@ img {
     display: flex;
 
     align-items: center;
-
     justify-content: space-between;
 
     gap: 20px;
@@ -922,6 +932,23 @@ img {
 ================================================== */
 
 @media (max-width: 1000px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        gap: 70px;
+    }
+
+    .hero-image {
+        justify-content: flex-start;
+    }
+
+    .hero-image img {
+        width: min(
+            100%,
+            400px
+        );
+    }
 
     .skills-grid {
         grid-template-columns:
@@ -964,6 +991,7 @@ img {
     .page-section,
     .hero,
     .footer-inner {
+
         width: min(
             calc(100% - 32px),
             var(--max-width)
@@ -987,12 +1015,12 @@ img {
 
         width: 100%;
 
-        padding: 25px 16px 30px;
+        padding:
+            25px 16px 30px;
 
         display: flex;
 
         flex-direction: column;
-
         align-items: flex-start;
 
         gap: 0;
@@ -1049,10 +1077,14 @@ img {
     ---------------------------------------------- */
 
     .page-section {
-        min-height: 100svh;
 
-        padding-top: 20px;
-        padding-bottom: 80px;
+        /*
+           Ani na mobilu nepoužíváme 100vh.
+           Sekce se přizpůsobí obsahu.
+        */
+
+        padding-top: 75px;
+        padding-bottom: 85px;
     }
 
 
@@ -1061,9 +1093,12 @@ img {
     ---------------------------------------------- */
 
     .hero {
-        min-height: 100svh;
+        padding-top: 125px;
+        padding-bottom: 90px;
 
-        padding-top: var(--header-height);
+        grid-template-columns: 1fr;
+
+        gap: 55px;
     }
 
     .hero h1 {
@@ -1078,15 +1113,30 @@ img {
         font-size: 16px;
     }
 
+    .hero-image {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        width: min(
+            100%,
+            340px
+        );
+    }
+
 
     /* ----------------------------------------------
        SECTION HEADER
     ---------------------------------------------- */
 
     .section-header {
-        grid-template-columns: 55px 1fr;
+        grid-template-columns:
+            55px
+            1fr;
 
         margin-bottom: 45px;
+
+        padding-bottom: 25px;
     }
 
     .section-header h2 {
@@ -1110,10 +1160,6 @@ img {
     /* ----------------------------------------------
        SKILLS
     ---------------------------------------------- */
-
-    .skills-section {
-        padding-bottom: 80px;
-    }
 
     .skills-section .section-description {
         margin-bottom: 30px;
@@ -1148,10 +1194,6 @@ img {
        PROJECTS
     ---------------------------------------------- */
 
-    .projects-section {
-        padding-bottom: 80px;
-    }
-
     .project-card {
         min-height: 280px;
 
@@ -1162,10 +1204,6 @@ img {
     /* ----------------------------------------------
        CONTACT
     ---------------------------------------------- */
-
-    .contact-section {
-        padding-bottom: 80px;
-    }
 
     .contact-content {
         gap: 50px;
@@ -1265,4 +1303,3 @@ img {
         animation-iteration-count: 1 !important;
     }
 }
-
